@@ -38,12 +38,12 @@ import urllib.request
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 USUARIO = "kaminagakur4"
 
-# São Paulo, fixo em -3. O Brasil não tem horário de verão desde 2019, e cravar
-# o offset evita depender do tzdata da máquina que roda a Action. A regra é a
-# mesma de sempre: data de calendário tem fuso, e o fuso é o da PESSOA, nunca o
-# do processo. Em UTC, um commit das 22h de São Paulo cairia no dia seguinte e
-# a sequência contaria um dia que ainda não aconteceu.
-FUSO = dt.timezone(dt.timedelta(hours=-3))
+# Japão, fixo em +9. O Japão não tem horário de verão, e cravar o offset evita
+# depender do tzdata da máquina que roda a Action. A regra é a mesma de sempre:
+# data de calendário tem fuso, e o fuso é o da PESSOA, nunca o do processo. Até
+# 01/01/2027 aqui era São Paulo (-3), e o card dizia "31 de dez." quando no
+# Japão já era dia 1.
+FUSO = dt.timezone(dt.timedelta(hours=9))
 
 MESES = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.",
          "jul.", "ago.", "set.", "out.", "nov.", "dez."]
